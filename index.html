@@ -16,6 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="base.webp">
+<link rel="preload" as="image" href="sourire.webp">
+<link rel="preload" as="image" href="bras1.webp">
 <style>
 /* VOICE: confiant, direct, un peu joueur
    IDEA: une scène de studio où le personnage réagit au visiteur
@@ -235,7 +237,7 @@ footer{padding:28px max(5vw,18px);display:flex;justify-content:space-between;fle
     let g=ox.createLinearGradient(0,0,TW,0);g.addColorStop(l0/TW,'rgba(0,0,0,0)');g.addColorStop(l1/TW,'#000');g.addColorStop(r0/TW,'#000');g.addColorStop(r1/TW,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,TW,T);
     g=ox.createLinearGradient(0,0,0,T);g.addColorStop(.8,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,TW,T);
     ox.globalCompositeOperation='source-over'};
-  const paint=(m,t)=>{ox.clearRect(0,0,TW,T);
+  const paint=(m,t)=>{if(m!=='track'&&m!=='hearts'&&m!=='wave'&&!OK[m])m='track';if(m==='hearts'&&!OK.sourire)m='track';ox.clearRect(0,0,TW,T);
     if(m==='wave'){ox.drawImage(I.sourire,PAD,0,T,T);ox.drawImage(I['w'+[0,1,2,1][Math.floor(t/150)%4]],0,0,TW,T);fade(92,126,PAD+880,PAD+1024);return}
     ox.save();ox.translate(PAD,0);
     if(m==='hearts'){ox.drawImage(I.sourire,0,0,T,T);const s=1.6+.14*Math.sin(t/110);heart(EY.L.cx,EY.L.cy+4,s);heart(EY.R.cx,EY.R.cy+4,s)}
@@ -292,7 +294,9 @@ footer{padding:28px max(5vw,18px);display:flex;justify-content:space-between;fle
     }
     requestAnimationFrame(frame)};
   const start=()=>{fit();waveUntil=now()+(still?1200:2700);requestAnimationFrame(frame)};
-  for(const k in SRC){const im=new Image();im.onload=()=>{if(++nLoaded===Object.keys(SRC).length)start()};im.src=SRC[k];I[k]=im}
+  const OK={};const FIRST=['base','iL','iR','sourire','w0','w1','w2'];
+  const load=k=>{const im=new Image();im.decoding='async';im.onload=()=>{OK[k]=1;if(FIRST.includes(k)&&FIRST.every(f=>OK[f])&&!nLoaded){nLoaded=1;start();Object.keys(SRC).filter(x=>!FIRST.includes(x)).forEach(load)}};im.onerror=()=>{if(FIRST.includes(k)){OK[k]=1;if(FIRST.every(f=>OK[f])&&!nLoaded){nLoaded=1;start()}}};im.src=SRC[k];I[k]=im};
+  FIRST.forEach(load);
 
   /* souris : regard + tours de visage */
   addEventListener('pointermove',ev=>{
