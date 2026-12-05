@@ -10,12 +10,12 @@
 <meta property="og:title" content="Mohamed Lemine Abdel Jelil · Développeur web et mobile">
 <meta property="og:description" content="Portfolio de Mohamed Lemine Abdel Jelil, développeur web et mobile mauritanien : UI/UX, front-end et back-end.">
 <meta property="og:url" content="https://mohamed-lemine-abdel-jelil.github.io/">
-<meta property="og:image" content="https://mohamed-lemine-abdel-jelil.github.io/img/apercu.jpg">
+<meta property="og:image" content="https://mohamed-lemine-abdel-jelil.github.io/apercu.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Lemine Abdel Jelil","alternateName":"Mohamed Lemine","jobTitle":"Développeur web et mobile","nationality":"Mauritanie","url":"https://mohamed-lemine-abdel-jelil.github.io/","email":"mailto:mohamedlemine.abj@gmail.com","alumniOf":"SupNum","founder":{"@type":"Organization","name":"Avaq"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/base.webp">
+<link rel="preload" as="image" href="base.webp">
 <style>
 /* VOICE: confiant, direct, un peu joueur
    IDEA: une scène de studio où le personnage réagit au visiteur
@@ -134,13 +134,13 @@ nav ul a:hover{color:var(--ink)}
         <div class="browser">
           <div class="bar"><i></i><i></i><i></i><span>decathlon-cameleon.vercel.app</span></div>
           <div class="shots" id="shots">
-            <img src="img/cam-accueil.webp" alt="Page d'accueil du site Caméléon" class="on" loading="lazy">
-            <img src="img/cam-catalogue.webp" alt="Catalogue de 102 produits" loading="lazy">
-            <img src="img/cam-velo.webp" alt="Fiche du vélo gravel GRVL AF" loading="lazy">
-            <img src="img/cam-chaussettes.webp" alt="Fiche des chaussettes RS 100" loading="lazy">
-            <img src="img/cam-sac.webp" alt="Fiche du sac à dos MT500" loading="lazy">
-            <img src="img/cam-conseiller.webp" alt="Le conseiller Caméléon répond aux questions" loading="lazy">
-            <img src="img/cam-lue.webp" alt="Fiche lue pour vous, niveau expert" loading="lazy">
+            <img src="cam-accueil.webp" alt="Page d'accueil du site Caméléon" class="on" loading="lazy">
+            <img src="cam-catalogue.webp" alt="Catalogue de 102 produits" loading="lazy">
+            <img src="cam-velo.webp" alt="Fiche du vélo gravel GRVL AF" loading="lazy">
+            <img src="cam-chaussettes.webp" alt="Fiche des chaussettes RS 100" loading="lazy">
+            <img src="cam-sac.webp" alt="Fiche du sac à dos MT500" loading="lazy">
+            <img src="cam-conseiller.webp" alt="Le conseiller Caméléon répond aux questions" loading="lazy">
+            <img src="cam-lue.webp" alt="Fiche lue pour vous, niveau expert" loading="lazy">
           </div>
           <div class="caps" id="caps"><button type="button">Accueil</button><button type="button">Catalogue</button><button type="button">Vélo</button><button type="button">Chaussettes</button><button type="button">Sac à dos</button><button type="button">Conseiller</button><button type="button">Lue pour vous</button></div>
         </div>
@@ -204,7 +204,7 @@ footer{padding:28px max(5vw,18px);display:flex;justify-content:space-between;fle
   /* ---------- avatar ---------- */
   const T=1024,TW=1434,PAD=205,EY={"L":{"cx":436,"cy":334,"h":19,"p":[[395.0,336.0],[399.1,332.1],[403.2,328.8],[407.3,326.1],[411.4,323.9],[415.5,322.2],[419.6,321.0],[423.7,320.2],[427.8,319.7],[431.9,319.5],[436.0,319.5],[440.1,319.6],[444.2,319.9],[448.3,320.5],[452.4,321.6],[456.5,323.2],[460.6,325.3],[464.7,328.1],[468.8,331.7],[472.9,336.1],[476.0,340.0],[471.9,341.2],[467.8,342.4],[463.7,343.4],[459.6,344.3],[455.5,345.1],[451.4,345.7],[447.3,346.2],[443.2,346.4],[439.1,346.5],[435.0,346.4],[430.9,346.1],[426.8,345.7],[422.7,345.1],[418.6,344.4],[414.5,343.4],[410.4,342.3],[406.3,340.9],[402.2,339.3],[398.1,337.5]]},"R":{"cx":592,"cy":334,"h":19,"p":[[635.0,335.0],[630.8,331.4],[626.6,328.2],[622.4,325.6],[618.2,323.3],[614.0,321.6],[609.8,320.2],[605.6,319.2],[601.4,318.5],[597.2,318.2],[593.0,318.0],[588.8,318.0],[584.6,318.1],[580.4,318.6],[576.2,319.5],[572.0,321.0],[567.8,323.2],[563.6,326.3],[559.4,330.3],[555.2,335.4],[552.0,340.0],[556.2,340.8],[560.4,341.6],[564.6,342.4],[568.8,343.1],[573.0,343.7],[577.2,344.3],[581.4,344.8],[585.6,345.1],[589.8,345.4],[594.0,345.5],[598.2,345.4],[602.4,345.2],[606.6,344.8],[610.8,344.1],[615.0,343.2],[619.2,342.0],[623.4,340.5],[627.6,338.8],[631.8,336.8]]}};
   let cv=document.getElementById('face');const grab=document.getElementById('grab'),stage=document.getElementById('stage');
-  const SRC={base:'img/base.webp',closed:'img/closed.webp',clin:'img/clin.webp',sourire:'img/sourire.webp',sceptique:'img/sceptique.webp',fache:'img/fache.webp',enerve:'img/enerve.webp',aie:'img/aie.webp',iL:'img/iris_L.png',w0:'img/bras0.webp',w1:'img/bras1.webp',w2:'img/bras2.webp',iR:'img/iris_R.png'};
+  const SRC={base:'base.webp',closed:'closed.webp',clin:'clin.webp',sourire:'sourire.webp',sceptique:'sceptique.webp',fache:'fache.webp',enerve:'enerve.webp',aie:'aie.webp',iL:'iris_L.png',w0:'bras0.webp',w1:'bras1.webp',w2:'bras2.webp',iR:'iris_R.png'};
   const I={};let nLoaded=0;
   const off=document.createElement('canvas');off.width=TW;off.height=T;const ox=off.getContext('2d');
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
