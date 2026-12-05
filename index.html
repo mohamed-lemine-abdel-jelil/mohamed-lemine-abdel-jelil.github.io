@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Lemine Abdel Jelil · Développeur web et mobile</title>
+<meta name="description" content="Portfolio de Mohamed Lemine Abdel Jelil, développeur web et mobile mauritanien : UI/UX, front-end et back-end.">
+<link rel="canonical" href="https://mohamed-lemine-abdel-jelil.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed Lemine Abdel Jelil · Développeur web et mobile">
+<meta property="og:description" content="Portfolio de Mohamed Lemine Abdel Jelil, développeur web et mobile mauritanien : UI/UX, front-end et back-end.">
+<meta property="og:url" content="https://mohamed-lemine-abdel-jelil.github.io/">
+<meta property="og:image" content="https://mohamed-lemine-abdel-jelil.github.io/img/apercu.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Lemine Abdel Jelil","alternateName":"Mohamed Lemine","jobTitle":"Développeur web et mobile","nationality":"Mauritanie","url":"https://mohamed-lemine-abdel-jelil.github.io/","email":"mailto:mohamedlemine.abj@gmail.com","alumniOf":"SupNum","founder":{"@type":"Organization","name":"Avaq"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/base.webp">
+<style>
+/* VOICE: confiant, direct, un peu joueur
+   IDEA: une scène de studio où le personnage réagit au visiteur
+   PICTURE: l'avatar à six expressions, posé devant le nom en lettres géantes
+   COLOUR and TYPE: noir profond, blanc cassé, accent magenta ; Anton pour le nom, Inter Tight pour le texte
+   LAYOUT: héros plein écran, projet à la une, infos, contact */
+:root{color-scheme:dark;--bg:#0b0b0d;--bg2:#141417;--ink:#f2f1ee;--mute:#a3a2a8;--line:#2a2a30;--acc:#2f6bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font:400 clamp(40px,6vw,76px)/1 Anton,Impact,sans-serif;margin:0 0 28px;text-transform:uppercase;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#5a8cff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,18px);transition:background .3s}
+nav.solid{background:rgba(11,11,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font:400 22px/1 Anton,sans-serif;letter-spacing:.04em;text-decoration:none}
+.logo b{color:var(--acc);font-weight:400}
+nav ul{display:flex;gap:clamp(14px,3vw,36px);list-style:none;margin:0;padding:0;font-size:14px;font-weight:500}
+nav ul a{text-decoration:none;color:var(--mute);padding:10px 0;transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+@media(max-width:560px){nav ul li.hide{display:none}}
+
+.hero{--s:min(64vh,640px,92vw);position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;display:grid;background:radial-gradient(70% 60% at 50% 70%,#1d1c22 0%,var(--bg) 70%)}
+.name{position:absolute;left:0;right:0;bottom:calc(var(--s)*.95);text-align:center;margin:0;font:400 clamp(54px,11vw,168px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;color:#d9d8d4;letter-spacing:.005em;z-index:1;user-select:none}
+.name span{display:block}.name i{font-style:normal}
+.name .hi{font-size:.5em;color:var(--mute);margin-bottom:.12em}
+.stage{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:var(--s);aspect-ratio:1;z-index:2;pointer-events:none}
+.stage canvas{position:absolute;top:0;left:-20%;width:140%;height:100%}
+.grab{position:absolute;left:35%;top:2%;width:30%;height:60%;border-radius:45% 45% 40% 40%;pointer-events:auto;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.grab.on{cursor:grabbing}
+.tag em{display:block;margin-top:10px;font-style:normal;color:var(--acc);font-size:13px}
+.stage::after{content:"";position:absolute;left:10%;right:10%;bottom:-6%;height:30%;background:radial-gradient(closest-side,rgba(47,107,255,.30),transparent);z-index:-1;filter:blur(20px)}
+.tag{position:absolute;left:max(5vw,18px);bottom:clamp(22px,5vh,48px);max-width:280px;font-size:14px;line-height:1.5;color:var(--mute);z-index:3}
+.tag strong{color:var(--ink);font-weight:600;display:block;font-size:15px;margin-bottom:4px}
+.cta{position:absolute;right:max(5vw,18px);bottom:clamp(22px,5vh,48px);z-index:3}
+.hint{position:absolute;left:50%;top:84px;transform:translateX(-50%);font-size:12px;color:var(--mute);z-index:3;opacity:.8;white-space:nowrap}
+@media(max-width:720px){
+  .hero{--s:min(100vw,600px)}
+  .name{bottom:calc(var(--s)*.98);font-size:clamp(54px,19vw,120px)}
+  .name i{display:block}
+  .tag{display:none}
+  .cta{left:50%;right:auto;transform:translateX(-50%)}
+  .hint{display:none}
+}
+</style>
+<nav id="nav">
+  <a class="logo" href="#top">ML<b>.</b></a>
+  <ul>
+    <li><a href="#projet">Projet</a></li>
+    <li class="hide"><a href="#infos">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <h1 class="name"><span class="hi">Hi, I'm</span><span><i>Mohamed</i> <i>Lemine</i></span></h1>
+  <div class="stage" id="stage" role="img" aria-label="Avatar de Mohamed Lemine qui réagit à la souris">
+    <canvas id="face" width="1434" height="1024"></canvas>
+    <div class="grab" id="grab" aria-hidden="true"></div>
+  </div>
+  <p class="tag"><strong>Développeur web et mobile</strong>Je conçois des applications mobiles et des sites web, de l'interface au back-end, de l'idée jusqu'à la mise en ligne.<em>Psst : essaie d'attraper mon visage.</em></p>
+  <a class="btn cta" href="#contact" data-mood="hearts">Me contacter</a>
+</header>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:14px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.feat h3{font:400 clamp(34px,4.4vw,56px)/1.02 Anton,sans-serif;text-transform:uppercase;margin:0 0 18px}
+.feat p{color:var(--mute);max-width:56ch;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+.chips li{font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+/* captures réelles du site */
+.browser{border-radius:16px;background:#1a1a1f;border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3a3a42}
+.bar span{margin-left:10px;font-size:12px;color:var(--mute);background:#111114;padding:4px 10px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shots{position:relative;aspect-ratio:16/10;background:#fff}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}
+.shots img.on{opacity:1}
+.caps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px}
+.caps button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 13px "Inter Tight",sans-serif;cursor:pointer}
+.caps button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:860px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="projet">
+  <div class="wrap">
+    <h2>Projet à la une</h2>
+    <div class="feat">
+      <div>
+        <span class="kicker">Nuit de l'Info 2026 · Défi Decathlon Digital</span>
+        <h3>Decathlon × Caméléon</h3>
+        <p>Une seule page, 102 équipements : couleurs, mise en page et outils s'adaptent à chaque produit et à chaque sport. Réalisé avec mon équipe Let's Code de SupNum pour le défi « La Description Produit Caméléon » de Decathlon Digital.</p>
+        <p>Chaque fiche se lit selon ton niveau (débutant, intermédiaire ou expert), avec une version « Lue pour vous » qui résume l'essentiel et les bénéfices concrets. Un conseiller Caméléon répond aux questions sur le produit, et des réglages de lecture rendent le site accessible à tous.</p>
+        <ul class="chips">
+          <li>Fiches selon le niveau</li><li>Conseiller intégré</li><li>Accessibilité</li><li>Catalogue de 102 produits</li><li>Déployé sur Vercel</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="https://decathlon-cameleon.vercel.app" target="_blank" rel="noopener" data-mood="sourire">Voir le site en ligne ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>decathlon-cameleon.vercel.app</span></div>
+          <div class="shots" id="shots">
+            <img src="img/cam-accueil.webp" alt="Page d'accueil du site Caméléon" class="on" loading="lazy">
+            <img src="img/cam-catalogue.webp" alt="Catalogue de 102 produits" loading="lazy">
+            <img src="img/cam-velo.webp" alt="Fiche du vélo gravel GRVL AF" loading="lazy">
+            <img src="img/cam-chaussettes.webp" alt="Fiche des chaussettes RS 100" loading="lazy">
+            <img src="img/cam-sac.webp" alt="Fiche du sac à dos MT500" loading="lazy">
+            <img src="img/cam-conseiller.webp" alt="Le conseiller Caméléon répond aux questions" loading="lazy">
+            <img src="img/cam-lue.webp" alt="Fiche lue pour vous, niveau expert" loading="lazy">
+          </div>
+          <div class="caps" id="caps"><button type="button">Accueil</button><button type="button">Catalogue</button><button type="button">Vélo</button><button type="button">Chaussettes</button><button type="button">Sac à dos</button><button type="button">Conseiller</button><button type="button">Lue pour vous</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#infos{background:var(--bg2);border-block:1px solid var(--line)}
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
+.about .lead{font-size:clamp(19px,2vw,23px);line-height:1.45;margin:0}
+.about .lead em{font-style:normal;color:var(--acc)}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.facts li:last-child{border-bottom:1px solid var(--line)}
+.facts span{color:var(--mute);font-size:14px}
+.facts b{font-weight:600;display:block}
+.facts small{color:var(--mute);font-size:14px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+@media(max-width:480px){.facts li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="infos">
+  <div class="wrap">
+    <h2>Quelques infos</h2>
+    <div class="about">
+      <p class="lead">Je m'appelle Mohamed Lemine Abdel Jelil et je suis mauritanien. Informaticien et développeur, je suis spécialisé en <em>développement web et mobile</em> : interfaces UI/UX, front-end et back-end. Je construis des apps et des sites, avec un objectif : qu'ils soient impeccables.</p>
+      <ul class="facts">
+        <li><span>Diplôme</span><div><b>Bac français</b></div></li>
+        <li><span>Études</span><div><b>Licence Réseaux, Systèmes et Sécurité</b><small>SupNum, Nouakchott</small></div></li>
+        <li><span>Entreprise</span><div><b>Fondateur d'Avaq</b><small>Entreprise informatique</small></div></li>
+        <li><span>Stage</span><div><b>Moov Mauritel</b></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{text-align:center}
+.contact h2{font-size:clamp(48px,9vw,130px);margin-bottom:18px}
+.contact p{color:var(--mute);margin:0 auto 30px;max-width:46ch}
+.mail{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.mail code{font:600 clamp(17px,2.4vw,24px)/1.3 "Inter Tight",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.copied{display:block;height:20px;margin-top:12px;font-size:13px;color:var(--acc)}
+footer{padding:28px max(5vw,18px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<section class="band contact" id="contact" data-mood="hearts">
+  <h2>On travaille ensemble ?</h2>
+  <p>Une idée d'application, un site à refaire ou un stage à proposer : écris-moi.</p>
+  <div class="mail">
+    <code>mohamedlemine.abj@gmail.com</code>
+    <a class="btn" href="mailto:mohamedlemine.abj@gmail.com">Écrire</a>
+    <button class="btn ghost" id="copy" type="button">Copier</button>
+  </div>
+  <span class="copied" id="copied" aria-live="polite"></span>
+</section>
+<footer><span>© 2026 Mohamed Lemine Abdel Jelil</span><span>Nouakchott, Mauritanie</span></footer>
+
+<script>
+{
+  /* ---------- avatar ---------- */
+  const T=1024,TW=1434,PAD=205,EY={"L":{"cx":436,"cy":334,"h":19,"p":[[395.0,336.0],[399.1,332.1],[403.2,328.8],[407.3,326.1],[411.4,323.9],[415.5,322.2],[419.6,321.0],[423.7,320.2],[427.8,319.7],[431.9,319.5],[436.0,319.5],[440.1,319.6],[444.2,319.9],[448.3,320.5],[452.4,321.6],[456.5,323.2],[460.6,325.3],[464.7,328.1],[468.8,331.7],[472.9,336.1],[476.0,340.0],[471.9,341.2],[467.8,342.4],[463.7,343.4],[459.6,344.3],[455.5,345.1],[451.4,345.7],[447.3,346.2],[443.2,346.4],[439.1,346.5],[435.0,346.4],[430.9,346.1],[426.8,345.7],[422.7,345.1],[418.6,344.4],[414.5,343.4],[410.4,342.3],[406.3,340.9],[402.2,339.3],[398.1,337.5]]},"R":{"cx":592,"cy":334,"h":19,"p":[[635.0,335.0],[630.8,331.4],[626.6,328.2],[622.4,325.6],[618.2,323.3],[614.0,321.6],[609.8,320.2],[605.6,319.2],[601.4,318.5],[597.2,318.2],[593.0,318.0],[588.8,318.0],[584.6,318.1],[580.4,318.6],[576.2,319.5],[572.0,321.0],[567.8,323.2],[563.6,326.3],[559.4,330.3],[555.2,335.4],[552.0,340.0],[556.2,340.8],[560.4,341.6],[564.6,342.4],[568.8,343.1],[573.0,343.7],[577.2,344.3],[581.4,344.8],[585.6,345.1],[589.8,345.4],[594.0,345.5],[598.2,345.4],[602.4,345.2],[606.6,344.8],[610.8,344.1],[615.0,343.2],[619.2,342.0],[623.4,340.5],[627.6,338.8],[631.8,336.8]]}};
+  let cv=document.getElementById('face');const grab=document.getElementById('grab'),stage=document.getElementById('stage');
+  const SRC={base:'img/base.webp',closed:'img/closed.webp',clin:'img/clin.webp',sourire:'img/sourire.webp',sceptique:'img/sceptique.webp',fache:'img/fache.webp',enerve:'img/enerve.webp',aie:'img/aie.webp',iL:'img/iris_L.png',w0:'img/bras0.webp',w1:'img/bras1.webp',w2:'img/bras2.webp',iR:'img/iris_R.png'};
+  const I={};let nLoaded=0;
+  const off=document.createElement('canvas');off.width=TW;off.height=T;const ox=off.getContext('2d');
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const now=()=>performance.now();
+  let gaze={L:[0,0],R:[0,0]},aim={L:[0,0],R:[0,0]};
+  let waveUntil=0,faceHover=false,nearNose=false,moodUntil=0,tempMood='track',hoverMood=null,winkUntil=0,dizzyUntil=0,spin=0,prevA=null,lastMove=now();
+  let drag=null,rel=null,disp=[0,0],grabPt=[512,330];
+  const toTex=(x,y)=>{const r=cv.getBoundingClientRect();return[(x-r.left)/r.width*TW-PAD,(y-r.top)/r.height*T]};
+  const mood=()=>{const t=now();
+    if(t<waveUntil&&!drag)return'wave';
+    if(drag&&drag.moved>6){const f=Math.hypot(disp[0],disp[1]);return f<60?'fache':f<122?'enerve':'aie'}
+    if(rel&&t-rel.t<450)return'fache';
+    if(t<dizzyUntil)return'closed';
+    if(t<winkUntil)return'clin';
+    if(hoverMood)return hoverMood;
+    if(faceHover&&!nearNose)return'sourire';
+    if(t<moodUntil)return tempMood;
+    return'track'};
+  const look=(tx,ty)=>{for(const k of['L','R']){const e=EY[k],vx=tx-e.cx,vy=ty-e.cy,d=Math.hypot(vx,vy)||1,a=Math.min(1,d/70);
+    aim[k]=[vx/d*a*16,Math.max(-2.5,Math.min(2.5,vy/d*a*3))]}};
+  const heart=(x,y,s)=>{ox.save();ox.translate(x,y);ox.scale(s,s);ox.beginPath();ox.moveTo(0,10);
+    ox.bezierCurveTo(-26,-6,-14,-28,0,-14);ox.bezierCurveTo(14,-28,26,-6,0,10);ox.closePath();
+    const g=ox.createRadialGradient(-6,-12,2,0,-6,26);g.addColorStop(0,'#a9c6ff');g.addColorStop(.55,'#2f6bff');g.addColorStop(1,'#1238a8');
+    ox.shadowColor='rgba(47,107,255,.7)';ox.shadowBlur=14;ox.fillStyle=g;ox.fill();ox.shadowBlur=0;
+    ox.fillStyle='rgba(255,255,255,.85)';ox.beginPath();ox.ellipse(-9,-14,4,2.6,-.6,0,7);ox.fill();ox.restore()};
+  const fade=(l0,l1,r0,r1)=>{ox.globalCompositeOperation='destination-in';
+    let g=ox.createLinearGradient(0,0,TW,0);g.addColorStop(l0/TW,'rgba(0,0,0,0)');g.addColorStop(l1/TW,'#000');g.addColorStop(r0/TW,'#000');g.addColorStop(r1/TW,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,TW,T);
+    g=ox.createLinearGradient(0,0,0,T);g.addColorStop(.8,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,TW,T);
+    ox.globalCompositeOperation='source-over'};
+  const paint=(m,t)=>{ox.clearRect(0,0,TW,T);
+    if(m==='wave'){ox.drawImage(I.sourire,PAD,0,T,T);ox.drawImage(I['w'+[0,1,2,1][Math.floor(t/150)%4]],0,0,TW,T);fade(92,126,PAD+880,PAD+1024);return}
+    ox.save();ox.translate(PAD,0);
+    if(m==='hearts'){ox.drawImage(I.sourire,0,0,T,T);const s=1.6+.14*Math.sin(t/110);heart(EY.L.cx,EY.L.cy+4,s);heart(EY.R.cx,EY.R.cy+4,s)}
+    else if(m==='track'){ox.drawImage(I.base,0,0,T,T);
+      for(const k of['L','R']){const e=EY[k];ox.save();ox.beginPath();e.p.forEach(([x,y],i)=>i?ox.lineTo(x,y):ox.moveTo(x,y));ox.closePath();ox.clip();
+        ox.drawImage(I['i'+k],e.cx+gaze[k][0]-e.h,e.cy+gaze[k][1]-e.h);ox.restore()}
+    }else ox.drawImage(I[m],0,0,T,T);
+    if(m==='closed'){for(let i=0;i<4;i++){const a=t/260+i*Math.PI/2,x=514+Math.cos(a)*150,y=95+Math.sin(a)*28,r=Math.sin(a)>0?19:13;
+      ox.save();ox.translate(x,y);ox.rotate(t/300);ox.fillStyle='#ffd23f';ox.beginPath();
+      for(let j=0;j<10;j++){const rr=j%2?r*.45:r,aa=j*Math.PI/5;ox.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr)}ox.fill();ox.restore()}}
+    ox.restore();fade(PAD,PAD+143,PAD+880,PAD+1024)};
+
+  /* WebGL : maillage déformable */
+  let gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:true});
+  let U,tex,nIdx;
+  if(gl){
+    const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+    const pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;uniform vec2 g;uniform vec2 d;varying vec2 v;void main(){vec2 p=a*vec2(1434.,1024.);vec2 q=p-g;float w=exp(-dot(q,q)/(2.*110.*110.));float b=1.-smoothstep(640.,1024.,p.y);p+=d*w*b;v=a;gl_Position=vec4(p.x/717.-1.,1.-p.y/512.,0.,1.);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D t;varying vec2 v;void main(){gl_FragColor=texture2D(t,v);}'));
+    gl.linkProgram(pr);gl.useProgram(pr);
+    const N=56,V=[],X=[];
+    for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)V.push(i/N,j/N);
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=j*(N+1)+i;X.push(p,p+1,p+N+1,p+1,p+N+2,p+N+1)}
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(X),gl.STATIC_DRAW);nIdx=X.length;
+    tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    U={g:gl.getUniformLocation(pr,'g'),d:gl.getUniformLocation(pr,'d')};
+  }
+  let c2=gl?null:cv.getContext('2d');
+  const to2d=()=>{const n=document.createElement('canvas');n.id='face';n.width=cv.width;n.height=cv.height;cv.replaceWith(n);ro.unobserve(cv);cv=n;ro.observe(n);gl=null;c2=n.getContext('2d')};
+  const fit=()=>{const w=Math.min(TW,Math.round(cv.clientWidth*(devicePixelRatio||1)));if(w&&cv.width!==w){cv.width=w;cv.height=Math.round(w*T/TW)}};
+  const ro=new ResizeObserver(fit);ro.observe(cv);
+
+  let lastKey='';
+  const frame=()=>{
+    const t=now(),m=mood();
+    for(const k of['L','R'])for(const i of[0,1])gaze[k][i]+=(aim[k][i]-gaze[k][i])*.22;
+    if(rel){const dt=(t-rel.t)/1000;if(dt>1.4||still){rel=null;disp=[0,0]}else{const f=Math.exp(-dt*5)*Math.cos(dt*17);disp=[rel.d[0]*f,rel.d[1]*f]}}
+    spin*=Math.exp(-(t-(frame.t||t))/4000);frame.t=t;
+    const key=m+'|'+gaze.L.map(v=>v.toFixed(1))+gaze.R.map(v=>v.toFixed(1))+'|'+disp.map(v=>v.toFixed(1))+'|'+cv.width;
+    if(key!==lastKey||m==='hearts'||m==='closed'||m==='wave'){
+      lastKey=key;paint(m,t);
+      if(gl){try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,off)}catch(e){to2d()}}
+      if(gl){gl.viewport(0,0,cv.width,cv.height);
+        gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(U.g,grabPt[0]+PAD,grabPt[1]);gl.uniform2f(U.d,disp[0],disp[1]);
+        gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0)}
+      else{c2.clearRect(0,0,cv.width,cv.height);c2.drawImage(off,0,0,cv.width,cv.height)}
+    }
+    requestAnimationFrame(frame)};
+  const start=()=>{fit();waveUntil=now()+(still?1200:2700);requestAnimationFrame(frame)};
+  for(const k in SRC){const im=new Image();im.onload=()=>{if(++nLoaded===Object.keys(SRC).length)start()};im.src=SRC[k];I[k]=im}
+
+  /* souris : regard + tours de visage */
+  addEventListener('pointermove',ev=>{
+    if(ev.pointerType!=='mouse'&&!drag)return;
+    lastMove=now();const[tx,ty]=toTex(ev.clientX,ev.clientY);
+    if(drag){const dx=tx-drag.g[0],dy=ty-drag.g[1],L=Math.hypot(dx,dy)||1,k=150*Math.tanh(L/150)/L;
+      disp=[dx*k,dy*k];drag.moved=Math.max(drag.moved,Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y));return}
+    look(tx,ty);nearNose=Math.hypot(tx-514,ty-395)<75;
+    const fx=tx-514,fy=ty-330;
+    if(Math.hypot(fx,fy*.8)<300){const a=Math.atan2(fy,fx);if(prevA!==null){let d=a-prevA;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;spin+=d}prevA=a;
+      if(Math.abs(spin)>Math.PI*3&&now()>dizzyUntil){dizzyUntil=now()+1800;spin=0}}
+    else{prevA=null}
+  },{passive:true});
+
+  /* attraper le visage */
+  grab.addEventListener('pointerdown',ev=>{ev.preventDefault();grab.setPointerCapture(ev.pointerId);grab.classList.add('on');
+    const p=toTex(ev.clientX,ev.clientY);grabPt=p;rel=null;disp=[0,0];drag={g:p,x:ev.clientX,y:ev.clientY,moved:0};look(p[0],p[1])});
+  const drop=()=>{if(!drag)return;grab.classList.remove('on');
+    if(drag.moved<=6)winkUntil=now()+750;else rel={t:now(),d:disp.slice()};drag=null};
+  grab.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')faceHover=true});
+  grab.addEventListener('pointerleave',()=>{faceHover=false});
+  grab.addEventListener('pointerup',drop);grab.addEventListener('pointercancel',drop);
+
+  document.querySelectorAll('[data-mood]').forEach(el=>{
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hoverMood=el.dataset.mood});
+    el.addEventListener('pointerleave',()=>{hoverMood=null})});
+
+  /* au repos, ou sur téléphone, il vit tout seul */
+  setInterval(()=>{const t=now();if(drag)return;
+    if(!fine){const r=Math.random();look(512+(Math.random()-.5)*700,330+(Math.random()-.5)*260);if(r<.15)winkUntil=t+700;else if(r<.32){tempMood=r<.24?'sourire':'sceptique';moodUntil=t+1500}}
+    else if(t-lastMove>3500){const o=['clin','sourire','sceptique'][Math.floor(Math.random()*3)];tempMood=o;moodUntil=t+(o==='clin'?700:1400);lastMove=t}},1700);
+
+  /* ---------- nav ---------- */
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* ---------- captures caméléon ---------- */
+  const shots=[...document.querySelectorAll('#shots img')],caps=[...document.querySelectorAll('#caps button')];
+  let si=0,stimer;
+  const setS=i=>{si=i;shots.forEach((im,j)=>im.classList.toggle('on',j===i));caps.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+  const autoS=()=>{clearInterval(stimer);if(!still)stimer=setInterval(()=>setS((si+1)%shots.length),3200)};
+  caps.forEach((b,j)=>b.addEventListener('click',()=>{setS(j);autoS()}));
+  setS(0);autoS();
+
+  /* ---------- copier l'email ---------- */
+  document.getElementById('copy').addEventListener('click',async()=>{
+    const out=document.getElementById('copied');
+    try{await navigator.clipboard.writeText('mohamedlemine.abj@gmail.com');out.textContent='Adresse copiée'}
+    catch(e){out.textContent='Copie impossible ici : sélectionne l\'adresse à la main'}
+    setTimeout(()=>out.textContent='',2500);
+  });
+}
+</script>
+</body>
+</html>
